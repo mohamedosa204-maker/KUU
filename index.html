@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Love App</title>
+
+<style>
+body{
+margin:0;
+font-family:tahoma;
+background:linear-gradient(135deg,#ff9ecf,#ff69b4);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+width:90%;
+max-width:500px;
+}
+
+h1{
+color:white;
+text-shadow:0 0 10px white;
+}
+
+input{
+width:250px;
+padding:15px;
+border:none;
+border-radius:30px;
+text-align:center;
+font-size:18px;
+outline:none;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+font-size:18px;
+font-weight:bold;
+background:white;
+color:#ff1493;
+cursor:pointer;
+}
+
+#main{
+display:none;
+}
+
+#text{
+color:white;
+font-size:22px;
+font-weight:bold;
+line-height:2;
+white-space:pre-line;
+margin-top:20px;
+}
+
+#photo{
+display:none;
+width:280px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 0 20px white;
+}
+
+#playBtn{
+display:none;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="login">
+<h1>💖 Password 💖</h1>
+
+<input type="password" id="pass" placeholder="ادخل الباسورد">
+
+<br>
+
+<button onclick="checkPass()">فتح ❤️</button>
+</div>
+
+<div id="main">
+
+<div id="text"></div>
+
+<img src="photo/WhatsApp Image 2026-05-30 at 11.56.21 PM.jpeg" id="photo">
+
+<audio id="music" src="soind/_foryoupage _foryou _fyyyyyyyyyyyyyyyy _viraltiktok _viralvideo(MP3).mp3"></audio>
+
+<br>
+
+<button id="playBtn">▶️ شغل الأغنية</button>
+
+</div>
+
+</div>
+
+<script>
+
+const PASSWORD = "711711";
+
+const message = `في حد سألني عن واحدة قولتله حلوة، قالي أحلى من نسمه؟
+
+قولتله ليه بقى الغلط ده!
+
+نسمه دي عايشة عشان لو في واحدة شايفة نفسها حلوة في المراية،
+
+تيجي تشوفها وترجع تبص على نفسها تاني وتقول:
+
+"ياه... في حد أحلى مني!" ❤️🥹
+
+مكانك عندي غير الناس ❤️
+
+يا ست الناس وتاج راسهم ❤️👑`;
+
+function checkPass(){
+
+let pass = document.getElementById("pass").value;
+
+if(pass === PASSWORD){
+
+document.getElementById("login").style.display = "none";
+document.getElementById("main").style.display = "block";
+
+typeWriter();
+
+}else{
+alert("الباسورد غلط ❌");
+}
+
+}
+
+function typeWriter(){
+
+let i = 0;
+
+function write(){
+
+if(i < message.length){
+
+document.getElementById("text").innerHTML += message.charAt(i);
+i++;
+setTimeout(write,120);
+
+}else{
+
+// إظهار الصورة والزر
+document.getElementById("photo").style.display = "block";
+document.getElementById("playBtn").style.display = "inline-block";
+
+}
+
+}
+
+write();
+}
+
+// تشغيل الأغنية
+document.getElementById("playBtn").onclick = function(){
+let music = document.getElementById("music");
+music.play();
+};
+
+</script>
+
+</body>
+</html>
